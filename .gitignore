@@ -5,3 +5,6 @@ __pycache__/
 runs/
 *.zip
 .DS_Store
+build/
+*.egg-info/
+.pytest_cache/

@@ -1,7 +1,10 @@
 stable-baselines3[extra]>=2.3
 gymnasium>=1.0
 numpy
+scipy
 matplotlib
 tqdm
 rich
 jupyterlab
+pytest
+-e .
