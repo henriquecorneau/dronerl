@@ -32,15 +32,18 @@ Abra no Colab pelo badge de cada linha. Cada notebook roda sozinho (instala o qu
 | 6 | [`06_dinamica_quadrotor_3d`](notebooks/06_dinamica_quadrotor_3d.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henriquecorneau/dronerl/blob/main/notebooks/06_dinamica_quadrotor_3d.ipynb) | Corpo rígido com quaternions, frames ENU/FLU, 9 testes numéricos (incluindo SciPy e consistência com o planar), controlador geométrico, seguidor de portões clássico | ~2 min | 🧪 |
 | 7 | [`07_quadrotor_3d_alvo_ppo`](notebooks/07_quadrotor_3d_alvo_ppo.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henriquecorneau/dronerl/blob/main/notebooks/07_quadrotor_3d_alvo_ppo.ipynb) | PPO no quadrotor 3D: observação com matriz de rotação, checkpoints e Google Drive, waypoints, teste fora da distribuição | ~25 min | 🧪 |
 | 8 | [`08_corrida_3d_quadrotor`](notebooks/08_corrida_3d_quadrotor.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henriquecorneau/dronerl/blob/main/notebooks/08_corrida_3d_quadrotor.ipynb) | Corrida 3D com quadrotor: *curriculum* de abertura dos portões, retomada de treino, comparação com o controlador clássico, fantasmas 3D com atitude | ~40–60 min | 🧪 |
+| **Parte C: GPU** | | | | |
+| 9 | [`09_gpu_corrida_massiva`](notebooks/09_gpu_corrida_massiva.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henriquecorneau/dronerl/blob/main/notebooks/09_gpu_corrida_massiva.ipynb) | A corrida da Etapa 8 com **16 mil quadrotores simulados juntos na GPU** (PyTorch, provado idêntico ao simulador numpy), benchmark CPU vs GPU, PPO escrito do zero com tudo na GPU (KL adaptativo, bootstrap no truncamento), enxame 3D | ~30 min (GPU T4) | 🧪 |
 | **Próximas** | | | | |
-| 9 | `09_avaliacao_e_comparacao` | PPO vs SAC, métricas de tempo de volta | | 🔜 |
-| 10 | `10_robustez` | Domain randomization (massa, arrasto, latência, ruído de sensor) e pistas aleatórias | | 🔜 |
+| 10 | `10_avaliacao_e_comparacao` | PPO vs SAC, métricas de tempo de volta | | 🔜 |
+| 11 | `11_robustez` | Domain randomization (massa, arrasto, latência, ruído de sensor) e pistas aleatórias | | 🔜 |
 
 ✅ validado com treino completo · 🧪 física, ambientes e controladores clássicos testados (veja `tests/`);
 hiperparâmetros de treino ainda por validar num treino completo no Colab · 🔜 planejado
 
-Os tempos são estimativas para o runtime padrão (CPU) do Colab. Os ambientes usam MLPs pequenas, que treinam
-**mais rápido na CPU** que na GPU.
+Os tempos são estimativas para o runtime padrão do Colab. As Etapas 1–8 usam SB3 com ambientes numpy e MLPs pequenas,
+que treinam **mais rápido na CPU** que na GPU. A Etapa 9 muda a arquitetura (simulação e PPO inteiros em PyTorch)
+justamente para aproveitar a GPU: use o runtime **GPU T4**.
 
 ### Como as etapas se conectam
 
@@ -56,6 +59,8 @@ Cada notebook **escreve e explica** o conceito novo da etapa. As versões finais
 | `dronerl.training` | atalhos do SB3 (vetorização, PPO, `EvalCallback`, avaliação comparativa) |
 | `dronerl.viz` | gráficos e animações 2D, do quadrotor planar e 3D com atitude |
 | `dronerl.configs` | configuração padrão de cada etapa |
+| `dronerl.gpu_env` | `VecQuadRace3D`: N quadrotores em lote na GPU (PyTorch), idêntico ao `QuadRace3D` |
+| `dronerl.gpu_ppo` | PPO em PyTorch puro com rollout/GAE/atualização na GPU, avaliação e exportação para numpy |
 
 ## Como rodar
 
@@ -72,7 +77,7 @@ cd dronerl
 python3.12 -m venv .venv          # ou: uv venv --python 3.12 .venv
 source .venv/bin/activate
 pip install -r requirements.txt   # inclui o pacote dronerl em modo editável
-pytest tests                      # física, pistas, ambientes e controladores clássicos
+pytest tests                      # física, pistas, ambientes, controladores e GPU vs numpy
 jupyter lab
 ```
 
@@ -86,7 +91,7 @@ jupyter lab
 dronerl/
 ├── assets/             # GIFs usados no README
 ├── dronerl/            # pacote com o código das etapas (importado pelos notebooks)
-├── notebooks/          # uma etapa por notebook (01 a 08)
+├── notebooks/          # uma etapa por notebook (01 a 09)
 ├── tests/              # testes de física, pistas, ambientes e controladores clássicos
 ├── pyproject.toml
 ├── requirements.txt
